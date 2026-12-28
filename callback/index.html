@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorization callback</title>
+</head>
+<body>
+<h1>Authorization callback</h1>
+<p>Copy the authorization code below.</p>
+<label for="code">Code</label><br>
+<textarea id="code" rows="3" cols="60" readonly></textarea>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("code") || "";
+  var err = params.get("error");
+  document.getElementById("code").value = code || (err ? "Error: " + err : "No code in URL");
+</script>
+</body>
+</html>
